@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bombeiros Voluntários da Nazaré</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Google: Inter e Oswald/Montserrat para títulos de impacto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brandRed: '#b91c1c',
+                        brandRedDark: '#991b1b',
+                        brandNavy: '#0d131f',
+                        brandSlate: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para fidelidade visual e animações */
+        .hero-slogan-text {
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
+            transform: skewX(-6deg) rotate(-1.5deg);
+        }
+
+        /* Animação das luzes de emergência (giroflex azul e vermelho) */
+        @keyframes sirenBlue {
+            0%, 49% { opacity: 1; transform: scale(1.1); }
+            50%, 100% { opacity: 0.25; transform: scale(0.95); }
+        }
+        @keyframes sirenRed {
+            0%, 49% { opacity: 0.25; transform: scale(0.95); }
+            50%, 100% { opacity: 1; transform: scale(1.1); }
+        }
+        .siren-blue {
+            animation: sirenBlue 0.8s infinite;
+        }
+        .siren-red {
+            animation: sirenRed 0.8s infinite;
+        }
+
+        /* Animação do helicóptero em voo */
+        @keyframes heliHover {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-6px) rotate(0deg); }
+        }
+        .heli-float {
+            animation: heliHover 4s ease-in-out infinite;
+        }
+
+        @keyframes rotorSpin {
+            0% { transform: scaleX(1); }
+            50% { transform: scaleX(0.15); }
+            100% { transform: scaleX(1); }
+        }
+        .rotor-blade {
+            transform-origin: center;
+            animation: rotorSpin 0.14s linear infinite;
+        }
+
+        /* Feixes de luz vermelhos na base do leitor */
+        .light-streak {
+            background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.85) 35%, rgba(254, 202, 202, 0.95) 50%, rgba(220, 38, 38, 0.8) 70%, transparent 100%);
+            filter: blur(2px);
+        }
+
+        /* Detalhes diagonais vermelhos nos cantos inferiores da barra rápida */
+        .corner-triangle-left {
+            clip-path: polygon(0 25%, 0 100%, 100% 100%);
+        }
+        .corner-triangle-right {
+            clip-path: polygon(100% 25%, 0 100%, 100% 100%);
+        }
+
+        /* Transições suaves para dropdowns */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .dropdown-menu,
+        .dropdown-open .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brandRed selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. BARRA SUPERIOR (TOP BAR)                                           -->
+    <!-- ===================================================================== -->
+    <div class="bg-[#b91c1c] text-white text-xs sm:text-sm py-2 px-4 sm:px-8 border-b border-red-800/60">
+        <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Esquerda: Números de Emergência e Contactos -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                <a href="tel:112" onclick="openEmergencyModal(event)" class="flex items-center gap-2 hover:text-yellow-300 transition-colors group">
+                    <!-- Ícone Telefone -->
+                    <svg class="w-4 h-4 fill-current transform group-hover:rotate-12 transition-transform" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                    <span class="font-extrabold text-base tracking-tight">112</span>
+                    <span class="text-red-200 font-light">|</span>
+                    <span class="font-medium">Emergência</span>
+                </a>
+
+                <span class="hidden sm:inline text-red-300/60 font-light">|</span>
+
+                <a href="tel:+351262561300" class="flex items-center gap-2 hover:text-yellow-300 transition-colors group">
+                    <!-- Ícone Telefone -->
+                    <svg class="w-4 h-4 fill-current transform group-hover:rotate-12 transition-transform" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                    <span class="font-bold tracking-wide">262 561 300</span>
+                    <span class="text-red-200 font-light">|</span>
+                    <span class="font-medium">Contactos</span>
+                </a>
+            </div>
+
+            <!-- Direita: Redes Sociais -->
+            <div class="flex items-center gap-3 ml-auto sm:ml-0">
+                <span class="font-semibold text-white/95 hidden xs:inline">Siga-nos:</span>
+                <!-- Facebook -->
+                <a href="#redes-sociais" onclick="showToast('A abrir página oficial do Facebook dos B.V. Nazaré')" aria-label="Facebook" class="w-7 h-7 rounded-full bg-white text-[#b91c1c] flex items-center justify-center hover:bg-yellow-300 hover:text-red-900 transition-all shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                    </svg>
+                </a>
+                <!-- Instagram -->
+                <a href="#redes-sociais" onclick="showToast('A abrir Instagram oficial @bvnazare')" aria-label="Instagram" class="w-7 h-7 rounded-full bg-white text-[#b91c1c] flex items-center justify-center hover:bg-yellow-300 hover:text-red-900 transition-all shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <!-- YouTube -->
+                <a href="#redes-sociais" onclick="showToast('A abrir canal do YouTube Bombeiros em Ação Nazaré')" aria-label="YouTube" class="w-7 h-7 rounded-full bg-white text-[#b91c1c] flex items-center justify-center hover:bg-yellow-300 hover:text-red-900 transition-all shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. CABEÇALHO PRINCIPAL (NAVBAR)                                       -->
+    <!-- ===================================================================== -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between h-20 sm:h-24 relative">
+            
+            <!-- Esquerda: Logótipo SVG Personalizado + Identidade -->
+            <a href="#inicio" class="flex items-center gap-3 sm:gap-4 group focus:outline-none">
+                <!-- Emblema SVG Bombeiro + Bilha Amarela + Ondas da Nazaré + Promontório/Farol + Cruz/Machados -->
+                <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 sm:translate-y-2 z-20 drop-shadow-md transition-transform duration-300 group-hover:scale-105">
+                    <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
+                        <defs>
+                            <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="50%" stop-color="#1d4ed8"/>
+                                <stop offset="100%" stop-color="#1e3a8a"/>
+                            </linearGradient>
+                            <linearGradient id="tankGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="60%" stop-color="#eab308"/>
+                                <stop offset="100%" stop-color="#ca8a04"/>
+                            </linearGradient>
+                            <linearGradient id="helmetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="100%" stop-color="#991b1b"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Arco vermelho envolvente -->
+                        <path d="M 24 95 A 50 50 0 1 1 116 95" fill="none" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+
+                        <!-- Fundo circular com Promontório / Sítio da Nazaré -->
+                        <circle cx="70" cy="70" r="46" fill="#e0f2fe"/>
+                        <!-- Falésia / Promontório da Nazaré -->
+                        <path d="M 55 95 L 65 55 L 78 44 L 84 44 L 85 36 L 90 36 L 91 46 L 106 62 L 114 95 Z" fill="#1e3a5f"/>
+                        <!-- Farol / Santuário silhueta no topo -->
+                        <rect x="85" y="29" width="5" height="9" fill="#0f172a"/>
+                        <polygon points="84,29 91,29 87.5,24" fill="#dc2626"/>
+
+                        <!-- Ondas Gigantes da Nazaré (Azul vibrante com cristas brancas) -->
+                        <path d="M 24 92 C 38 72, 58 68, 76 80 C 90 89, 104 75, 118 82 C 115 104, 96 118, 70 118 C 44 118, 26 105, 24 92 Z" fill="url(#waveGrad)"/>
+                        <path d="M 58 76 C 72 64, 96 63, 114 78 C 102 72, 86 73, 75 82 Z" fill="#38bdf8"/>
+                        <path d="M 64 73 C 75 65, 92 65, 105 74" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M 32 95 C 48 86, 65 92, 82 98" fill="none" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Bombeiro de costas/perfil em ação -->
+                        <!-- Casaco de combate azul escuro com faixas refletoras amarelas -->
+                        <path d="M 24 106 L 30 62 C 32 54, 44 50, 56 54 L 68 68 L 62 106 Z" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+                        <!-- Faixas refletoras amarelas no casaco -->
+                        <path d="M 26 85 L 64 87" stroke="#facc15" stroke-width="4"/>
+                        <path d="M 25 94 L 63 96" stroke="#facc15" stroke-width="4"/>
+                        <path d="M 54 57 L 64 72" stroke="#facc15" stroke-width="3.5"/>
+
+                        <!-- Bilha de Oxigénio (ARICO) Amarela -->
+                        <rect x="33" y="56" width="14" height="32" rx="7" fill="url(#tankGrad)" stroke="#713f12" stroke-width="1.5"/>
+                        <rect x="37" y="52" width="6" height="5" rx="1" fill="#334155"/>
+                        <!-- Alça do equipamento respiratório -->
+                        <path d="M 33 65 L 47 65 M 33 78 L 47 78" stroke="#1e293b" stroke-width="2.5"/>
+
+                        <!-- Capacete de Bombeiro Vermelho e Amarelo -->
+                        <path d="M 38 35 C 38 22, 58 20, 63 33 L 69 40 L 36 42 Z" fill="url(#helmetGrad)" stroke="#450a0a" stroke-width="1.2"/>
+                        <!-- Crista e faixa amarela do capacete -->
+                        <path d="M 46 23 C 52 23, 57 27, 58 34" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 39 36 L 63 36" stroke="#facc15" stroke-width="2.5"/>
+                        <!-- Protetor de nuca -->
+                        <path d="M 38 41 L 36 51 L 48 51 L 50 41 Z" fill="#1e293b"/>
+
+                        <!-- Emblema Cruz de Malta Vermelha e Machados na base -->
+                        <g transform="translate(72, 103) scale(0.75)">
+                            <!-- Machados cruzados -->
+                            <line x1="-22" y1="-22" x2="22" y2="22" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="22" y1="-22" x2="-22" y2="22" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Cruz vermelha -->
+                            <polygon points="0,-20 8,-8 20,0 8,8 0,20 -8,8 -20,0 -8,-8" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="0" cy="0" r="6" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Texto Institucional -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="leading-none">
+                        <span class="block text-[#b91c1c] font-black text-base sm:text-xl tracking-tight">Bombeiros em</span>
+                        <span class="block text-[#b91c1c] font-black text-base sm:text-xl tracking-tight text-center sm:text-left">Ação</span>
+                    </div>
+                    <!-- Divisória Vertical -->
+                    <div class="h-9 w-[1.5px] bg-slate-400/70"></div>
+                    <div class="leading-tight">
+                        <span class="block text-slate-900 font-bold text-xs sm:text-base">Bombeiros Voluntários</span>
+                        <span class="block text-slate-900 font-bold text-xs sm:text-base">da Nazaré</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Centro: Menu de Navegação Desktop -->
+            <nav class="hidden lg:flex items-center gap-1 xl:gap-2 h-full" aria-label="Navegação Principal">
+                <!-- Botão Ativo "Início" -->
+                <a href="#inicio" class="bg-[#b91c1c] text-white h-[88px] px-5 rounded-b-lg flex flex-col items-center justify-center gap-1 shadow-md hover:bg-[#991b1b] transition-colors self-start">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    <span class="font-semibold text-sm">Início</span>
+                </a>
+
+                <!-- Dropdown: Sobre Nós -->
+                <div class="relative group px-3 py-2">
+                    <button type="button" class="flex items-center gap-1 text-slate-800 hover:text-[#b91c1c] font-semibold text-sm transition-colors py-2">
+                        <span>Sobre Nós</span>
+                        <svg class="w-3.5 h-3.5 fill-current transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full w-52 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50">
+                        <a href="#sobre" onclick="showInfoSection('História centenária desde 1909 ao serviço da população da Nazaré.')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">História</a>
+                        <a href="#sobre" onclick="showInfoSection('Órgãos Sociais eleitos da Associação Humanitária dos B.V. Nazaré.')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Corpos Sociais</a>
+                        <a href="#sobre" onclick="showInfoSection('Quadro de Comando operacional liderado pelo Comandante do Corpo de Bombeiros.')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Comando</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Serviços -->
+                <div class="relative group px-3 py-2">
+                    <button type="button" class="flex items-center gap-1 text-slate-800 hover:text-[#b91c1c] font-semibold text-sm transition-colors py-2">
+                        <span>Serviços</span>
+                        <svg class="w-3.5 h-3.5 fill-current transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full w-56 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50">
+                        <a href="#meios" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Emergência Médica</a>
+                        <a href="#meios" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Combate a Incêndios</a>
+                        <a href="#meios" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Proteção Civil</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Notícias -->
+                <div class="relative group px-3 py-2">
+                    <button type="button" class="flex items-center gap-1 text-slate-800 hover:text-[#b91c1c] font-semibold text-sm transition-colors py-2">
+                        <span>Notícias</span>
+                        <svg class="w-3.5 h-3.5 fill-current transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full w-52 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50">
+                        <a href="#noticias" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Últimas Notícias</a>
+                        <a href="#noticias" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Comunicados</a>
+                        <a href="#noticias" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Eventos</a>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Apoie-nos -->
+                <div class="relative group px-3 py-2">
+                    <button type="button" class="flex items-center gap-1 text-slate-800 hover:text-[#b91c1c] font-semibold text-sm transition-colors py-2">
+                        <span>Apoie-nos</span>
+                        <svg class="w-3.5 h-3.5 fill-current transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full w-52 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50">
+                        <a href="#junte-se" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Tornar-se Sócio</a>
+                        <button type="button" onclick="openDonateModal()" class="w-full text-left block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Donativos</button>
+                        <a href="#junte-se" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] font-medium transition-colors">Voluntariado</a>
+                    </div>
+                </div>
+
+                <!-- Link Directo: Contactos -->
+                <a href="#contactos" class="px-3 py-2 text-slate-800 hover:text-[#b91c1c] font-semibold text-sm transition-colors">
+                    Contactos
+                </a>
+            </nav>
+
+            <!-- Direita: Botão "Ajude-nos" + Hambúrguer Mobile -->
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="openDonateModal()" class="bg-[#b91c1c] hover:bg-[#991b1b] active:scale-95 text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4 fill-current animate-pulse" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>Ajude-nos</span>
+                </button>
+
+                <!-- Botão Menu Mobile -->
+                <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="flex items-center gap-2 bg-[#b91c1c] text-white px-4 py-3 rounded-lg font-semibold">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                Início
+            </a>
+            <div class="border-b border-slate-100 pb-2">
+                <p class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">Sobre Nós</p>
+                <a href="#sobre" onclick="toggleMobileMenu()" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-[#b91c1c]">História • Corpos Sociais • Comando</a>
+            </div>
+            <div class="border-b border-slate-100 pb-2">
+                <p class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">Serviços</p>
+                <a href="#meios" onclick="toggleMobileMenu()" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-[#b91c1c]">Emergência Médica • Combate a Incêndios • Proteção Civil</a>
+            </div>
+            <div class="border-b border-slate-100 pb-2">
+                <p class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">Notícias & Apoio</p>
+                <a href="#noticias" onclick="toggleMobileMenu()" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-[#b91c1c]">Últimas Notícias e Comunicados</a>
+                <a href="#junte-se" onclick="toggleMobileMenu()" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-[#b91c1c]">Tornar-se Sócio / Voluntariado</a>
+            </div>
+            <a href="#contactos" onclick="toggleMobileMenu()" class="block px-4 py-2.5 text-sm font-bold text-slate-800 hover:text-[#b91c1c]">Contactos e Localização</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SECÇÃO HERO / LEITOR DE VÍDEO EM DESTAQUE                          -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="bg-[#0f172a] pt-4 pb-6 px-3 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Brilhos atmosféricos de fundo -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -left-20 top-10 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl"></div>
+            <div class="absolute -right-20 top-10 w-80 h-80 bg-red-600/15 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-[1360px] mx-auto relative z-10">
+            <!-- Moldura Arredondada do Leitor de Vídeo Principal -->
+            <div id="videoPlayerContainer" class="relative w-full aspect-[16/10] sm:aspect-[16/8.2] min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.75)] border border-slate-700/70 bg-slate-900 select-none group">
+                
+                <!-- CENÁRIO VISUAL ÉPICO (Pôr do sol na Nazaré, Falésia/Santuário, Viatura, Helicóptero, Bombeiros) -->
+                <div id="heroScene" class="absolute inset-0 transition-transform duration-1000 ease-out">
+                    <!-- Gradiente Atmosférico de Pôr do Sol Dramático -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#1e293b] via-[#475569] to-[#f59e0b]/60"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#090d16] via-transparent to-[#0f172a]/50"></div>
+                    <!-- Brilho solar atrás do Santuário da Nazaré -->
+                    <div class="absolute right-[24%] top-[28%] w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-amber-300/35 blur-3xl"></div>
+                    <div class="absolute right-[28%] top-[34%] w-36 h-36 rounded-full bg-white/40 blur-2xl"></div>
+
+                    <!-- SVG Ilustrativo de Cena Cinematográfica: Falésia da Nazaré, Camião de Bombeiros, Helicóptero e Equipa em Ação -->
+                    <svg viewBox="0 0 1400 650" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                        <defs>
+                            <radialGradient id="blueBeacon" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="1"/>
+                                <stop offset="40%" stop-color="#2563eb" stop-opacity="0.7"/>
+                                <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="redBeacon" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fca5a5" stop-opacity="1"/>
+                                <stop offset="40%" stop-color="#ef4444" stop-opacity="0.7"/>
+                                <stop offset="100%" stop-color="#b91c1c" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="headlightGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Mar e Praia da Nazaré ao longe -->
+                        <path d="M 450 410 Q 750 390 1150 420 L 1400 450 L 1400 560 L 400 560 Z" fill="#1e293b" opacity="0.7"/>
+                        <path d="M 480 425 Q 720 412 960 432" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.4"/>
+
+                        <!-- PROMONTÓRIO E SANTUÁRIO DA NAZARÉ (Ao fundo à direita-centro) -->
+                        <g opacity="0.88">
+                            <!-- Falésia rochosa -->
+                            <path d="M 760 420 L 820 310 L 895 235 L 960 220 L 1035 230 L 1140 295 L 1280 390 L 1280 460 L 740 460 Z" fill="#27303f"/>
+                            <path d="M 895 235 L 950 250 L 920 330 L 835 350 Z" fill="#334155"/>
+                            <!-- Santuário de Nossa Senhora da Nazaré (Torres e Fachada) -->
+                            <rect x="920" y="182" width="42" height="38" fill="#cbd5e1"/>
+                            <rect x="922" y="160" width="9" height="24" fill="#e2e8f0"/>
+                            <rect x="951" y="160" width="9" height="24" fill="#e2e8f0"/>
+                            <polygon points="920,160 933,160 926.5,146" fill="#475569"/>
+                            <polygon points="949,160 962,160 955.5,146" fill="#475569"/>
+                            <!-- Casario branco do Sítio da Nazaré -->
+                            <rect x="975" y="212" width="18" height="12" fill="#e2e8f0"/>
+                            <rect x="1000" y="218" width="22" height="14" fill="#cbd5e1"/>
+                            <rect x="1030" y="228" width="25" height="14" fill="#e2e8f0"/>
+                            <rect x="1062" y="242" width="20" height="12" fill="#cbd5e1"/>
+                        </g>
+
+                        <!-- HELICÓPTERO DE EMERGÊNCIA (Canto superior direito) -->
+                        <g class="heli-float" transform="translate(1070, 95)">
+                            <!-- Rotor principal em movimento -->
+                            <ellipse cx="110" cy="18" rx="135" ry="5" fill="#cbd5e1" opacity="0.65" class="rotor-blade"/>
+                            <rect x="107" y="18" width="6" height="14" fill="#1e293b"/>
+                            <!-- Fuselagem vermelha e branca -->
+                            <path d="M 45 55 C 45 34, 85 28, 130 32 L 165 44 L 255 42 L 268 24 L 276 24 L 270 54 L 256 60 L 165 58 C 135 72, 70 74, 45 55 Z" fill="#b91c1c"/>
+                            <!-- Faixa branca -->
+                            <path d="M 65 53 L 255 48 L 255 53 L 70 59 Z" fill="#f8fafc"/>
+                            <!-- Cockpit vidro -->
+                            <path d="M 46 53 C 47 38, 68 33, 86 34 L 86 54 Z" fill="#0f172a"/>
+                            <!-- Esquis de aterragem -->
+                            <path d="M 75 70 L 70 84 M 130 68 L 135 84 M 55 84 L 155 84" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Rotor de cauda -->
+                            <circle cx="268" cy="40" r="14" fill="none" stroke="#e2e8f0" stroke-width="2" opacity="0.7"/>
+                        </g>
+
+                        <!-- VIATURA DE COMBATE A INCÊNDIOS (Esquerda) -->
+                        <g transform="translate(15, 110)">
+                            <!-- Cabine Vermelha -->
+                            <path d="M 10 45 C 12 20, 40 12, 120 12 L 245 16 C 265 18, 275 35, 280 75 L 295 195 L 285 330 L 10 330 Z" fill="#991b1b"/>
+                            <path d="M 20 22 L 240 24 L 265 140 L 15 140 Z" fill="#dc2626"/>
+                            <!-- Para-brisas -->
+                            <path d="M 35 45 L 235 48 L 248 135 L 28 135 Z" fill="#0f172a"/>
+                            <!-- Letreiro BOMBEIROS -->
+                            <text x="145" y="172" text-anchor="middle" fill="#f8fafc" font-family="Montserrat, sans-serif" font-weight="900" font-size="25" letter-spacing="2">BOMBEIROS</text>
+                            <!-- Grelha frontal -->
+                            <rect x="45" y="192" width="200" height="75" rx="8" fill="#1e293b"/>
+                            <line x1="55" y1="210" x2="235" y2="210" stroke="#475569" stroke-width="4"/>
+                            <line x1="55" y1="230" x2="235" y2="230" stroke="#475569" stroke-width="4"/>
+                            <line x1="55" y1="250" x2="235" y2="250" stroke="#475569" stroke-width="4"/>
+                            <!-- Emblema circular frontal -->
+                            <circle cx="145" cy="230" r="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>
+                            <polygon points="145,212 145,230 130,242 145,230 160,242 145,230" stroke="#cbd5e1" stroke-width="2.5"/>
+                            <!-- Faróis acesos -->
+                            <circle cx="52" cy="295" r="35" fill="url(#headlightGlow)"/>
+                            <rect x="30" y="285" width="44" height="20" rx="6" fill="#fef08a"/>
+                            <circle cx="242" cy="295" r="35" fill="url(#headlightGlow)"/>
+                            <rect x="220" y="285" width="44" height="20" rx="6" fill="#fef08a"/>
+                            <!-- Giroflex no tejadilho com animação -->
+                            <circle cx="165" cy="12" r="45" fill="url(#blueBeacon)" class="siren-blue"/>
+                            <rect x="135" y="4" width="60" height="12" rx="4" fill="#38bdf8" class="siren-blue"/>
+                            <circle cx="225" cy="14" r="35" fill="url(#redBeacon)" class="siren-red"/>
+                        </g>
+
+                        <!-- EQUIPA DE RESGATE EM AÇÃO COM MACA (Direita em baixo) -->
+                        <g transform="translate(920, 275)">
+                            <!-- Maca de resgate laranja -->
+                            <rect x="95" y="135" width="180" height="16" rx="6" fill="#ea580c" stroke="#fed7aa" stroke-width="2"/>
+                            <!-- Bombeiro 1 -->
+                            <g transform="translate(65, 35)">
+                                <path d="M 10 55 C 12 35, 45 35, 52 55 L 62 185 L 40 185 L 34 125 L 22 185 L 2 185 Z" fill="#0f172a"/>
+                                <rect x="10" y="88" width="44" height="8" fill="#facc15"/>
+                                <rect x="8" y="108" width="48" height="8" fill="#facc15"/>
+                                <rect x="12" y="158" width="16" height="7" fill="#facc15"/>
+                                <rect x="36" y="158" width="16" height="7" fill="#facc15"/>
+                                <path d="M 14 26 C 14 10, 46 10, 48 26 L 54 32 L 10 32 Z" fill="#dc2626"/>
+                            </g>
+                            <!-- Bombeiro 2 com bilha -->
+                            <g transform="translate(150, 22)">
+                                <path d="M 10 55 C 12 35, 50 35, 58 55 L 68 195 L 44 195 L 36 130 L 24 195 L 2 195 Z" fill="#0f172a"/>
+                                <rect x="20" y="48" width="18" height="42" rx="8" fill="#eab308"/>
+                                <rect x="10" y="95" width="48" height="9" fill="#facc15"/>
+                                <rect x="8" y="116" width="52" height="9" fill="#facc15"/>
+                                <path d="M 16 25 C 16 8, 50 8, 52 25 L 58 32 L 12 32 Z" fill="#dc2626"/>
+                            </g>
+                            <!-- Bombeiro 3 -->
+                            <g transform="translate(235, 10)">
+                                <path d="M 10 60 C 12 38, 55 38, 65 60 L 78 210 L 50 210 L 40 138 L 26 210 L 2 210 Z" fill="#0f172a"/>
+                                <rect x="24" y="50" width="20" height="46" rx="9" fill="#eab308"/>
+                                <rect x="10" y="102" width="56" height="10" fill="#facc15"/>
+                                <rect x="8" y="124" width="60" height="10" fill="#facc15"/>
+                                <path d="M 18 26 C 18 8, 54 8, 58 26 L 64 34 L 12 34 Z" fill="#dc2626"/>
+                            </g>
+                        </g>
+
+                        <!-- BOMBEIRO EM PRIMEIRO PLANO À ESQUERDA ("BOMBEIROS NAZARÉ") -->
+                        <g transform="translate(135, 130)">
+                            <!-- Casaco de combate de alta visibilidade -->
+                            <path d="M 35 215 C 45 160, 125 140, 215 145 C 295 150, 345 180, 370 245 L 405 495 L 0 495 Z" fill="#111827"/>
+                            <!-- Sombreamento realista das dobras do casaco -->
+                            <path d="M 85 165 L 65 495 M 310 175 L 335 495" stroke="#030712" stroke-width="10" opacity="0.6"/>
+                            <!-- Faixas refletoras amarelas largas nas costas e mangas -->
+                            <path d="M 22 365 Q 195 340 382 365 L 390 398 Q 195 372 15 398 Z" fill="#eab308"/>
+                            <path d="M 12 425 Q 195 400 392 425 L 398 456 Q 195 432 6 456 Z" fill="#eab308"/>
+                            <!-- Texto refletor nas costas: BOMBEIROS NAZARÉ -->
+                            <text x="198" y="255" text-anchor="middle" fill="#cbd5e1" font-family="Montserrat, sans-serif" font-weight="800" font-size="34" letter-spacing="1.5" transform="rotate(-4, 198, 255)">BOMBEIROS</text>
+                            <text x="202" y="295" text-anchor="middle" fill="#cbd5e1" font-family="Montserrat, sans-serif" font-weight="800" font-size="34" letter-spacing="2" transform="rotate(-4, 202, 295)">NAZARÉ</text>
+
+                            <!-- Capacete Gallet Vermelho e Amarelo em destaque -->
+                            <g transform="translate(135, 0)">
+                                <!-- Protetor de nuca preto -->
+                                <path d="M 25 115 L 15 172 L 135 172 L 125 115 Z" fill="#0f172a"/>
+                                <!-- Calote vermelha -->
+                                <path d="M 18 85 C 18 15, 130 5, 165 65 L 185 110 C 145 135, 55 135, 18 105 Z" fill="#b91c1c"/>
+                                <path d="M 25 75 C 30 22, 115 12, 150 55" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+                                <!-- Crista central e placas refletoras amarelas -->
+                                <path d="M 65 14 C 95 14, 128 32, 145 68 L 122 76 C 106 46, 82 34, 58 34 Z" fill="#eab308"/>
+                                <path d="M 24 62 L 62 56 L 68 82 L 22 86 Z" fill="#eab308"/>
+                                <!-- Auscultador lateral amarelo -->
+                                <ellipse cx="164" cy="95" rx="16" ry="24" fill="#eab308" stroke="#1e293b" stroke-width="4"/>
+                            </g>
+                        </g>
+                    </svg>
+
+                    <!-- Feixes de Luz Vermelha Dinâmicos na Base do Leitor -->
+                    <div class="absolute bottom-11 left-0 right-0 h-1.5 light-streak opacity-90 transform -rotate-1"></div>
+                    <div class="absolute bottom-14 left-10 right-20 h-1 light-streak opacity-75 transform rotate-1"></div>
+                </div>
+
+                <!-- CAMADA CENTRAL: EMBLEMA, BOTÃO PLAY E SLOGAN IMPACTANTE -->
+                <div class="absolute inset-0 flex flex-col items-center justify-between pt-3 sm:pt-5 pb-14 sm:pb-16 px-4 z-20 pointer-events-none">
+                    
+                    <!-- Emblema Central "Bombeiros em Ação" -->
+                    <div class="flex flex-col items-center transform scale-90 sm:scale-100">
+                        <div class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-[0_8px_20px_rgba(0,0,0,0.85)]">
+                            <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
+                                <path d="M 22 92 A 52 52 0 1 1 118 92" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="70" cy="70" r="46" fill="#0f172a" fill-opacity="0.55"/>
+                                <path d="M 55 95 L 65 55 L 78 44 L 84 44 L 85 36 L 90 36 L 91 46 L 106 62 L 114 95 Z" fill="#1e3a5f"/>
+                                <path d="M 24 92 C 38 72, 58 68, 76 80 C 90 89, 104 75, 118 82 C 115 104, 96 118, 70 118 C 44 118, 26 105, 24 92 Z" fill="#1d4ed8"/>
+                                <path d="M 58 76 C 72 64, 96 63, 114 78" fill="none" stroke="#38bdf8" stroke-width="4"/>
+                                <path d="M 24 106 L 30 62 C 32 54, 44 50, 56 54 L 68 68 L 62 106 Z" fill="#0f172a"/>
+                                <path d="M 26 85 L 64 87 M 25 94 L 63 96" stroke="#facc15" stroke-width="4"/>
+                                <rect x="33" y="56" width="14" height="32" rx="7" fill="#eab308"/>
+                                <path d="M 38 35 C 38 22, 58 20, 63 33 L 69 40 L 36 42 Z" fill="#dc2626"/>
+                                <path d="M 39 36 L 63 36" stroke="#facc15" stroke-width="2.5"/>
+                                <g transform="translate(72, 103) scale(0.75)">
+                                    <line x1="-22" y1="-22" x2="22" y2="22" stroke="#e2e8f0" stroke-width="4"/>
+                                    <line x1="22" y1="-22" x2="-22" y2="22" stroke="#e2e8f0" stroke-width="4"/>
+                                    <polygon points="0,-20 8,-8 20,0 8,8 0,20 -8,8 -20,0 -8,-8" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="-mt-4 text-center leading-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.95)]">
+                            <span class="block text-[#ef4444] font-display font-black text-xl sm:text-2xl tracking-tight" style="-webkit-text-stroke: 1px white;">Bombeiros em</span>
+                            <span class="block text-[#ef4444] font-display font-black text-xl sm:text-2xl tracking-tight" style="-webkit-text-stroke: 1px white;">Ação</span>
+                        </div>
+                    </div>
+
+                    <!-- Botão Circular Grande de Play (Interativo) -->
+                    <button type="button" id="centerPlayBtn" onclick="toggleVideoPlay()" aria-label="Reproduzir vídeo institucional" class="pointer-events-auto my-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/70 hover:bg-[#b91c1c] border-2 border-white/80 text-white flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.8)] hover:scale-110 active:scale-95 transition-all duration-300 group/play">
+                        <svg id="centerPlayIcon" class="w-8 h-8 sm:w-9 sm:h-9 fill-current ml-1 transition-transform group-hover/play:scale-110" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Slogan Inclinado de Impacto sobre Pincelada Vermelha -->
+                    <div class="relative text-center max-w-4xl mx-auto px-2">
+                        <!-- Pincelada vermelha de fundo -->
+                        <div class="absolute -bottom-2 left-4 right-4 h-4 sm:h-6 bg-[#b91c1c] opacity-90 transform -skew-x-12 -rotate-1 rounded-sm shadow-lg"></div>
+                        <h1 class="hero-slogan-text relative z-10 font-black uppercase tracking-tight leading-[1.05] text-xl sm:text-3xl md:text-4xl lg:text-[42px]">
+                            <span class="block text-white">CORAGEM PARA AGIR,</span>
+                            <span class="block text-[#facc15]">FORÇA PARA PROTEGER,</span>
+                            <span class="block text-white">CORAÇÃO PARA SALVAR!</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Overlay de Legendas Dinâmicas durante reprodução simulada -->
+                <div id="videoCaptionOverlay" class="hidden absolute top-4 left-4 bg-black/75 backdrop-blur-sm text-white text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-red-500/40 z-30 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                    <span id="videoCaptionText" class="font-medium">Vídeo Institucional: Operações de Socorro na Nazaré...</span>
+                </div>
+
+                <!-- BARRA DE CONTROLOS DE VÍDEO FUNCIONAL NA PARTE INFERIOR -->
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/80 to-transparent pt-6 pb-2.5 px-4 sm:px-6 z-30">
+                    <!-- Barra de Progresso Clicável -->
+                    <div id="progressBarContainer" onclick="seekVideo(event)" class="w-full h-1.5 bg-white/30 hover:h-2.5 rounded-full cursor-pointer mb-2.5 transition-all relative group/bar">
+                        <div id="videoProgressBar" class="h-full bg-[#ef4444] rounded-full relative" style="width: 0%;">
+                            <span class="w-3.5 h-3.5 bg-white rounded-full shadow absolute right-0 top-1/2 -translate-y-1/2 scale-0 group-hover/bar:scale-100 transition-transform"></span>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Controlo -->
+                    <div class="flex items-center justify-between text-white text-xs sm:text-sm">
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <!-- Play / Pause -->
+                            <button type="button" onclick="toggleVideoPlay()" aria-label="Reproduzir ou Pausar" class="hover:text-yellow-300 transition-colors focus:outline-none">
+                                <svg id="barPlayIcon" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <!-- Tempo 0:00 / 0:30 -->
+                            <span class="font-mono text-xs sm:text-sm text-slate-200">
+                                <span id="currentTimeDisplay">0:00</span> / 0:30
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <!-- Volume -->
+                            <button type="button" id="muteBtn" onclick="toggleMute()" aria-label="Ativar ou Desativar Som" class="hover:text-yellow-300 transition-colors focus:outline-none">
+                                <svg id="volumeIcon" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </button>
+                            <!-- Ecrã Inteiro -->
+                            <button type="button" onclick="toggleFullscreen()" aria-label="Ecrã Inteiro" class="hover:text-yellow-300 transition-colors focus:outline-none">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                                </svg>
+                            </button>
+                            <!-- Opções -->
+                            <button type="button" onclick="showToast('Qualidade de vídeo: 1080p HD • Áudio Português')" aria-label="Mais Opções" class="hover:text-yellow-300 transition-colors focus:outline-none">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. BARRA DE ACESSO RÁPIDO INFERIOR (5 COLUNAS)                        -->
+    <!-- ===================================================================== -->
+    <section class="bg-[#0d131f] text-white relative overflow-hidden border-t border-slate-800/80">
+        <!-- Detalhes Vermelhos Diagonais nos Cantos Inferiores Esquerdo e Direito -->
+        <div class="hidden sm:block absolute bottom-0 left-0 w-24 h-24 bg-[#b91c1c] corner-triangle-left pointer-events-none"></div>
+        <div class="hidden sm:block absolute bottom-0 right-0 w-24 h-24 bg-[#b91c1c] corner-triangle-right pointer-events-none"></div>
+
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-10 py-6 sm:py-8 relative z-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-slate-700/70">
+                
+                <!-- Coluna 1: Emergência 112 -->
+                <button type="button" onclick="openEmergencyModal(event)" class="flex flex-col items-center justify-center text-center py-4 px-3 hover:bg-white/5 rounded-xl lg:rounded-none transition-all group">
+                    <div class="w-12 h-12 rounded-full bg-[#b91c1c] flex items-center justify-center mb-2.5 shadow-lg group-hover:scale-110 transition-transform">
+                        <!-- Ícone Sirene / Giroflex Branco -->
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11 2h2v3h-2V2zm5.66 2.93l1.41 1.41-2.12 2.12-1.41-1.41 2.12-2.12zM5.93 4.34l2.12 2.12-1.41 1.41-2.12-2.12 1.41-1.41zM2 11h3v2H2v-2zm17 0h3v2h-3v-2zM7 15v-3a5 5 0 0110 0v3h1a1 1 0 011 1v3H5v-3a1 1 0 011-1h1zm2 0h6v-3a3 3 0 00-6 0v3z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-sm sm:text-base text-white">Emergência</span>
+                    <span class="font-black text-xl sm:text-2xl text-white tracking-wide mt-0.5">112</span>
+                </button>
+
+                <!-- Coluna 2: Os Nossos Meios -->
+                <a href="#meios" class="flex flex-col items-center justify-center text-center py-4 px-3 hover:bg-white/5 rounded-xl lg:rounded-none transition-all group">
+                    <div class="h-12 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                        <!-- Ícone Camião de Bombeiros Branco com Detalhes Vermelhos -->
+                        <svg class="w-14 h-11" viewBox="0 0 64 48" fill="none">
+                            <!-- Corpo camião branco -->
+                            <rect x="4" y="14" width="38" height="22" rx="3" fill="#ffffff"/>
+                            <path d="M42 18H53L59 26V36H42V18Z" fill="#ffffff"/>
+                            <!-- Faixa vermelha e giroflex -->
+                            <rect x="4" y="23" width="55" height="4" fill="#dc2626"/>
+                            <rect x="46" y="13" width="5" height="5" rx="1" fill="#dc2626"/>
+                            <!-- Escada no topo -->
+                            <line x1="6" y1="11" x2="40" y2="11" stroke="#ffffff" stroke-width="2.5"/>
+                            <line x1="10" y1="11" x2="10" y2="14" stroke="#ffffff" stroke-width="2"/>
+                            <line x1="18" y1="11" x2="18" y2="14" stroke="#ffffff" stroke-width="2"/>
+                            <line x1="26" y1="11" x2="26" y2="14" stroke="#ffffff" stroke-width="2"/>
+                            <line x1="34" y1="11" x2="34" y2="14" stroke="#ffffff" stroke-width="2"/>
+                            <!-- Janela cabine -->
+                            <path d="M45 20H51.5L55.5 25H45V20Z" fill="#0d131f"/>
+                            <!-- Rodas -->
+                            <circle cx="16" cy="36" r="5.5" fill="#0d131f" stroke="#ffffff" stroke-width="2.5"/>
+                            <circle cx="49" cy="36" r="5.5" fill="#0d131f" stroke="#ffffff" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-sm sm:text-base text-white leading-tight">Os Nossos<br>Meios</span>
+                </a>
+
+                <!-- Coluna 3: Junte-se a Nós -->
+                <a href="#junte-se" class="flex flex-col items-center justify-center text-center py-4 px-3 hover:bg-white/5 rounded-xl lg:rounded-none transition-all group">
+                    <div class="h-12 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                        <!-- Ícone Grupo de 3 Pessoas Branco -->
+                        <svg class="w-12 h-11 text-white fill-current" viewBox="0 0 24 24">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-sm sm:text-base text-white">Junte-se a Nós</span>
+                    <span class="text-xs text-slate-300 mt-0.5">Seja Bombeiro Voluntário</span>
+                </a>
+
+                <!-- Coluna 4: Apoie a Nossa Missão -->
+                <button type="button" onclick="openDonateModal()" class="flex flex-col items-center justify-center text-center py-4 px-3 hover:bg-white/5 rounded-xl lg:rounded-none transition-all group">
+                    <div class="h-12 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                        <!-- Ícone Aperto de Mão Branco -->
+                        <svg class="w-12 h-11 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11l3-3 3 3-4 4-3-3m-7-1l-3-3-3 3 4 4 3-3m1 1l2.5 2.5a1.5 1.5 0 002.12 0l3.38-3.38a1.5 1.5 0 000-2.12L14 7.5a2 2 0 00-2.83 0L9 9.67m0 4.33l1.5 1.5m1.5 1.5l1.5 1.5"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-sm sm:text-base text-white">Apoie a Nossa Missão</span>
+                    <span class="text-xs text-slate-300 mt-0.5">Juntos somos mais fortes</span>
+                </button>
+
+                <!-- Coluna 5: Notícias -->
+                <a href="#noticias" class="flex flex-col items-center justify-center text-center py-4 px-3 hover:bg-white/5 rounded-xl lg:rounded-none transition-all group sm:col-span-2 lg:col-span-1">
+                    <div class="h-12 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                        <!-- Ícone Jornal Branco -->
+                        <svg class="w-11 h-11 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-sm sm:text-base text-white">Notícias</span>
+                    <span class="text-xs text-slate-300 mt-0.5">Fique informado</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SECÇÕES INSTITUCIONAIS ABAIXO DA DOBRA                             -->
+    <!-- ===================================================================== -->
+
+    <!-- SECÇÃO: ÚLTIMAS NOTÍCIAS -->
+    <section id="noticias" class="py-16 px-4 sm:px-8 max-w-[1360px] mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-[#b91c1c] font-bold uppercase tracking-wider text-xs">Atualidade Operacional</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Últimas Notícias e Comunicados</h2>
+            </div>
+            <button type="button" onclick="showToast('A carregar arquivo completo de notícias...')" class="text-[#b91c1c] hover:text-red-800 font-bold text-sm flex items-center gap-1 self-start sm:self-auto">
+                <span>Ver todas as notícias</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- Notícia 1 -->
+            <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-100 overflow-hidden transition-all flex flex-col">
+                <div class="h-48 bg-gradient-to-br from-slate-900 via-blue-950 to-red-900 relative p-6 flex flex-col justify-between text-white">
+                    <span class="self-start bg-[#b91c1c] text-xs font-bold px-3 py-1 rounded-full">Operações</span>
+                    <div class="flex items-center gap-2 text-xs text-slate-200">
+                        <span>02 Dezembro 2026</span> • <span>Praia do Norte, Nazaré</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2 leading-snug">Dispositivo Especial de Segurança na Temporada de Ondas Gigantes</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Os Bombeiros Voluntários da Nazaré reforçaram a vigilância e os meios de salvamento aquático junto ao Promontório e Praia do Norte.</p>
+                    </div>
+                    <button type="button" onclick="showToast('A abrir comunicado completo sobre o dispositivo de Ondas Gigantes.')" class="mt-5 text-[#b91c1c] font-bold text-sm hover:underline inline-flex items-center gap-1">
+                        Ler notícia completa &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <!-- Notícia 2 -->
+            <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-100 overflow-hidden transition-all flex flex-col">
+                <div class="h-48 bg-gradient-to-br from-red-900 via-slate-900 to-amber-800 relative p-6 flex flex-col justify-between text-white">
+                    <span class="self-start bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">Formação</span>
+                    <div class="flex items-center gap-2 text-xs text-slate-200">
+                        <span>24 Novembro 2026</span> • <span>Quartel Sede</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2 leading-snug">Simulacro Conjunto de Desencarceramento e Emergência Pré-Hospitalar</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">A nossa equipa operacional realizou exercícios noturnos de treino avançado para resposta rápida a acidentes rodoviários no concelho.</p>
+                    </div>
+                    <button type="button" onclick="showToast('A abrir reportagem fotográfica do simulacro operacional.')" class="mt-5 text-[#b91c1c] font-bold text-sm hover:underline inline-flex items-center gap-1">
+                        Ler notícia completa &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <!-- Notícia 3 -->
+            <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-100 overflow-hidden transition-all flex flex-col">
+                <div class="h-48 bg-gradient-to-br from-slate-800 via-red-950 to-slate-900 relative p-6 flex flex-col justify-between text-white">
+                    <span class="self-start bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">Comunidade</span>
+                    <div class="flex items-center gap-2 text-xs text-slate-200">
+                        <span>15 Novembro 2026</span> • <span>Nazaré</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2 leading-snug">Campanha de Angariação de Novos Equipamentos de Proteção Individual</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Com o apoio dos sócios e empresas locais, adquirimos novos fatos de proteção urbana e equipamentos respiratórios de última geração.</p>
+                    </div>
+                    <button type="button" onclick="openDonateModal()" class="mt-5 text-[#b91c1c] font-bold text-sm hover:underline inline-flex items-center gap-1">
+                        Apoiar esta iniciativa &rarr;
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- SECÇÃO: OS NOSSOS MEIOS (FROTA E VALÊNCIAS) -->
+    <section id="meios" class="bg-slate-900 text-white py-16 px-4 sm:px-8">
+        <div class="max-w-[1360px] mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-yellow-400 font-bold uppercase tracking-wider text-xs">Capacidade Operacional</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-1">Os Nossos Meios ao Serviço da Nazaré</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-3">Prontidão 24 horas por dia, 365 dias por ano, com viaturas especializadas para socorro terrestre, urbano, florestal e costeiro.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Meio 1 -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 hover:border-red-500/60 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-[#b91c1c] flex items-center justify-center font-black text-lg mb-4">ABSC</div>
+                    <h3 class="font-bold text-lg mb-2">Emergência Médica</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Ambulâncias de Socorro (INEM / Corpo de Bombeiros) equipadas com suporte básico de vida e desfibrilhação automática externa.</p>
+                </div>
+
+                <!-- Meio 2 -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 hover:border-red-500/60 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-[#b91c1c] flex items-center justify-center font-black text-lg mb-4">VUCI</div>
+                    <h3 class="font-bold text-lg mb-2">Combate a Incêndios</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Veículos Urbanos e Florestais de Combate a Incêndios (VUCI / VFCI) e veículos tanque táticos de grande capacidade.</p>
+                </div>
+
+                <!-- Meio 3 -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 hover:border-red-500/60 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-[#b91c1c] flex items-center justify-center font-black text-lg mb-4">VSAT</div>
+                    <h3 class="font-bold text-lg mb-2">Salvamento e Desencarceramento</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Veículos de Socorro e Assistência Tática equipados com ferramentas hidráulicas de corte, expansão e estabilização.</p>
+                </div>
+
+                <!-- Meio 4 -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 hover:border-red-500/60 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-[#b91c1c] flex items-center justify-center font-black text-lg mb-4">MAR</div>
+                    <h3 class="font-bold text-lg mb-2">Resgate Costeiro e Aquático</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Meios náuticos e equipa especializada em resgate em falésias e apoio nas praias da Nazaré, Salgado e São Martinho.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO: JUNTE-SE A NÓS / RECRUTAMENTO & SOBRE NÓS -->
+    <section id="junte-se" class="py-16 px-4 sm:px-8 max-w-[1360px] mx-auto">
+        <div id="sobre" class="bg-gradient-to-r from-[#b91c1c] to-[#7f1d1d] rounded-3xl p-8 sm:p-12 text-white shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="inline-block bg-white/15 text-yellow-300 font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full">Escola de Infantes, Cadetes e Estagiários</span>
+                <h2 class="text-2xl sm:text-4xl font-black leading-tight">Tens Coragem para Agir? Torna-te Bombeiro Voluntário da Nazaré!</h2>
+                <p class="text-red-100 text-sm sm:text-base leading-relaxed">
+                    A Associação Humanitária dos Bombeiros Voluntários da Nazaré procura cidadãos dedicados que queiram servir a comunidade. Oferecemos formação certificada, espírito de camaradagem e uma missão que salva vidas todos os dias.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <button type="button" onclick="openRecruitModal()" class="bg-white text-[#b91c1c] hover:bg-yellow-300 hover:text-slate-900 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition-all">
+                        Candidatar-me Agora
+                    </button>
+                    <button type="button" onclick="openDonateModal()" class="bg-red-950/60 hover:bg-red-950 text-white border border-white/30 font-bold px-6 py-3.5 rounded-xl transition-all">
+                        Fazer-me Sócio (Desde 2€/mês)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Números de Impacto -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-5 border border-white/15 text-center">
+                    <span class="block text-3xl sm:text-4xl font-black text-yellow-300">+85</span>
+                    <span class="text-xs sm:text-sm text-red-100 font-medium mt-1 block">Operacionais no Ativo</span>
+                </div>
+                <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-5 border border-white/15 text-center">
+                    <span class="block text-3xl sm:text-4xl font-black text-yellow-300">24/7</span>
+                    <span class="text-xs sm:text-sm text-red-100 font-medium mt-1 block">Piquete Permanente</span>
+                </div>
+                <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-5 border border-white/15 text-center">
+                    <span class="block text-3xl sm:text-4xl font-black text-yellow-300">+3.200</span>
+                    <span class="text-xs sm:text-sm text-red-100 font-medium mt-1 block">Ocorrências Anuais</span>
+                </div>
+                <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-5 border border-white/15 text-center">
+                    <span class="block text-3xl sm:text-4xl font-black text-yellow-300">1909</span>
+                    <span class="text-xs sm:text-sm text-red-100 font-medium mt-1 block">Fundação da Associação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ INSTITUCIONAL                                                  -->
+    <!-- ===================================================================== -->
+    <footer id="contactos" class="bg-[#0d131f] text-slate-300 border-t border-slate-800 pt-14 pb-8 px-4 sm:px-8">
+        <div class="max-w-[1360px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+            <!-- Coluna 1 -->
+            <div>
+                <h4 class="text-white font-black text-lg mb-3">Bombeiros Voluntários da Nazaré</h4>
+                <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                    Associação Humanitária dos Bombeiros Voluntários da Nazaré. Coragem para agir, força para proteger, coração para salvar.
+                </p>
+                <div class="inline-flex items-center gap-2 bg-[#b91c1c]/20 border border-[#b91c1c]/50 text-red-300 px-3.5 py-2 rounded-lg text-sm font-bold">
+                    <span>Emergência Nacional:</span>
+                    <span class="text-white font-black text-base">112</span>
+                </div>
+            </div>
+
+            <!-- Coluna 2 -->
+            <div>
+                <h4 class="text-white font-bold text-base mb-3">Links Rápidos</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                    <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós e Comando</a></li>
+                    <li><a href="#meios" class="hover:text-white transition-colors">Os Nossos Meios</a></li>
+                    <li><a href="#noticias" class="hover:text-white transition-colors">Notícias e Comunicados</a></li>
+                    <li><a href="#junte-se" class="hover:text-white transition-colors">Recrutamento de Voluntários</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna 3 -->
+            <div>
+                <h4 class="text-white font-bold text-base mb-3">Contactos do Quartel</h4>
+                <ul class="space-y-2.5 text-sm text-slate-400">
+                    <li><strong class="text-white">Morada:</strong> Rua dos Bombeiros Voluntários, 2450-108 Nazaré, Portugal</li>
+                    <li><strong class="text-white">Secretaria / Central:</strong> <a href="tel:+351262550112" class="text-white hover:text-yellow-300 font-semibold">262 550 112</a></li>
+                    <li><strong class="text-white">Email:</strong> geral@bvnazare.pt</li>
+                    <li><strong class="text-white">Horário Secretaria:</strong> Seg a Sex, 09h00 – 17h30</li>
+                </ul>
+            </div>
+
+            <!-- Coluna 4 -->
+            <div>
+                <h4 class="text-white font-bold text-base mb-3">Apoio Direto (Consignação IRS)</h4>
+                <p class="text-sm text-slate-400 mb-4">
+                    Ajude os nossos bombeiros sem qualquer custo para si, consignando 0,5% do seu IRS à Associação Humanitária.
+                </p>
+                <button type="button" onclick="openDonateModal()" class="w-full bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold py-3 px-4 rounded-xl transition-colors text-sm">
+                    Fazer Donativo Agora
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-[1360px] mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+            <p>&copy; 2026 Associação Humanitária dos Bombeiros Voluntários da Nazaré. Todos os direitos reservados.</p>
+            <p>Bombeiros em Ação • Nazaré, Portugal</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAIS INTERATIVOS (DONATIVOS, EMERGÊNCIA 112 E RECRUTAMENTO)         -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal 1: Ajude-nos / Donativos -->
+    <div id="donateModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fadeIn">
+            <button type="button" onclick="closeModal('donateModal')" aria-label="Fechar" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-full bg-red-100 text-[#b91c1c] flex items-center justify-center">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-black text-xl text-slate-900">Apoie os Nossos Bombeiros</h3>
+                    <p class="text-xs text-slate-500">Bombeiros Voluntários da Nazaré</p>
+                </div>
+            </div>
+
+            <p class="text-sm text-slate-600 mb-5">
+                O seu contributo ajuda na aquisição de equipamentos de proteção individual e manutenção das ambulâncias de socorro.
+            </p>
+
+            <!-- Escolha de Valor -->
+            <div class="grid grid-cols-4 gap-2 mb-4">
+                <button type="button" onclick="selectDonationAmount('5€', this)" class="donation-amt-btn border-2 border-slate-200 hover:border-[#b91c1c] rounded-xl py-2.5 font-bold text-sm text-slate-800">5€</button>
+                <button type="button" onclick="selectDonationAmount('10€', this)" class="donation-amt-btn border-2 border-[#b91c1c] bg-red-50 rounded-xl py-2.5 font-bold text-sm text-[#b91c1c]">10€</button>
+                <button type="button" onclick="selectDonationAmount('25€', this)" class="donation-amt-btn border-2 border-slate-200 hover:border-[#b91c1c] rounded-xl py-2.5 font-bold text-sm text-slate-800">25€</button>
+                <button type="button" onclick="selectDonationAmount('50€', this)" class="donation-amt-btn border-2 border-slate-200 hover:border-[#b91c1c] rounded-xl py-2.5 font-bold text-sm text-slate-800">50€</button>
+            </div>
+
+            <!-- Dados MB WAY / IBAN -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500 font-medium">MB WAY Solidário:</span>
+                    <span class="font-bold text-slate-900">910 000 112</span>
+                </div>
+                <div class="flex justify-between items-center gap-2">
+                    <span class="text-slate-500 font-medium">IBAN:</span>
+                    <span id="ibanText" class="font-mono font-bold text-slate-900 text-xs">PT50 0035 0521 0000 1234 5678 9</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="copyIban()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-xl text-sm transition-colors">
+                    Copiar IBAN
+                </button>
+                <button type="button" onclick="confirmDonation()" class="flex-1 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold py-3 rounded-xl text-sm transition-colors">
+                    Confirmar Apoio (<span id="selectedAmtLabel">10€</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Emergência 112 -->
+    <div id="emergencyModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border-t-8 border-[#b91c1c]">
+            <button type="button" onclick="closeModal('emergencyModal')" aria-label="Fechar" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h3 class="font-black text-2xl text-slate-900 mb-2">Contactos de Emergência</h3>
+            <p class="text-sm text-slate-600 mb-5">Em caso de acidente, incêndio ou doença súbita, ligue imediatamente para os números abaixo:</p>
+
+            <div class="space-y-3 mb-6">
+                <a href="tel:112" class="flex items-center justify-between bg-[#b91c1c] hover:bg-[#991b1b] text-white p-4 rounded-xl shadow-md transition-colors">
+                    <div>
+                        <span class="block text-xs uppercase font-bold text-red-200">Número Europeu de Emergência</span>
+                        <span class="font-black text-2xl">112</span>
+                    </div>
+                    <span class="bg-white text-[#b91c1c] font-bold text-xs px-3 py-1.5 rounded-lg">Ligar Já</span>
+                </a>
+
+                <a href="tel:+351262550112" class="flex items-center justify-between bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-xl shadow-md transition-colors">
+                    <div>
+                        <span class="block text-xs uppercase font-bold text-slate-400">Central B.V. Nazaré (24h)</span>
+                        <span class="font-black text-xl">262 550 112</span>
+                    </div>
+                    <span class="bg-white/15 text-white font-bold text-xs px-3 py-1.5 rounded-lg">Ligar Quartel</span>
+                </a>
+            </div>
+
+            <button type="button" onclick="closeModal('emergencyModal')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 3: Candidatura Voluntariado -->
+    <div id="recruitModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeModal('recruitModal')" aria-label="Fechar" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h3 class="font-black text-xl text-slate-900 mb-1">Junte-se aos B.V. Nazaré</h3>
+            <p class="text-xs text-slate-500 mb-5">Preencha os seus dados para receber informações sobre a próxima recruta.</p>
+
+            <form onsubmit="submitRecruitForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nome Completo</label>
+                    <input type="text" required placeholder="Ex: João Silva" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#b91c1c]">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Idade</label>
+                        <input type="number" min="14" max="55" required placeholder="Ex: 22" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#b91c1c]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Telemóvel</label>
+                        <input type="tel" required placeholder="912 345 678" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#b91c1c]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Categoria Pretendida</label>
+                    <select class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#b91c1c]">
+                        <option>Bombeiro Estagiário (17 aos 45 anos)</option>
+                        <option>Cadete (14 aos 16 anos)</option>
+                        <option>Infante (6 aos 13 anos)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold py-3 rounded-xl text-sm shadow-md transition-colors">
+                    Enviar Pré-Inscrição
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 flex-shrink-0"></span>
+        <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT DE INTERATIVIDADE                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // Estado do Leitor de Vídeo Simulado (0:00 a 0:30)
+        let isPlaying = false;
+        let isMuted = false;
+        let currentSeconds = 0;
+        const totalSeconds = 30;
+        let videoInterval = null;
+
+        const captions = [
+            { time: 0, text: "0:00 • Prontidão 24h no Quartel dos Bombeiros Voluntários da Nazaré." },
+            { time: 7, text: "0:07 • Socorro e vigilância na Praia do Norte e Promontório da Nazaré." },
+            { time: 15, text: "0:15 • Equipas especializadas em Emergência Médica e Salvamento." },
+            { time: 23, text: "0:23 • Coragem para agir, força para proteger, coração para salvar!" }
+        ];
+
+        function formatTime(sec) {
+            const mins = Math.floor(sec / 60);
+            const secs = Math.floor(sec % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function updateVideoUI() {
+            const percentage = (currentSeconds / totalSeconds) * 100;
+            document.getElementById('videoProgressBar').style.width = `${percentage}%`;
+            document.getElementById('currentTimeDisplay').textContent = formatTime(currentSeconds);
+
+            // Atualizar legenda conforme o tempo
+            const captionOverlay = document.getElementById('videoCaptionOverlay');
+            const captionText = document.getElementById('videoCaptionText');
+            if (isPlaying) {
+                captionOverlay.classList.remove('hidden');
+                for (let i = captions.length - 1; i >= 0; i--) {
+                    if (currentSeconds >= captions[i].time) {
+                        captionText.textContent = captions[i].text;
+                        break;
+                    }
+                }
+            } else {
+                captionOverlay.classList.add('hidden');
+            }
+        }
+
+        function toggleVideoPlay() {
+            isPlaying = !isPlaying;
+            const centerIcon = document.getElementById('centerPlayIcon');
+            const barIcon = document.getElementById('barPlayIcon');
+            const heroScene = document.getElementById('heroScene');
+
+            if (isPlaying) {
+                // Ícone de Pausa
+                const pausePath = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                centerIcon.innerHTML = pausePath;
+                centerIcon.classList.remove('ml-1');
+                barIcon.innerHTML = pausePath;
+                heroScene.classList.add('scale-105');
+
+                if (currentSeconds >= totalSeconds) {
+                    currentSeconds = 0;
+                }
+
+                videoInterval = setInterval(() => {
+                    currentSeconds += 0.25;
+                    if (currentSeconds >= totalSeconds) {
+                        currentSeconds = totalSeconds;
+                        toggleVideoPlay(); // Pausa ao chegar aos 0:30
+                        currentSeconds = 0;
+                        updateVideoUI();
+                        return;
+                    }
+                    updateVideoUI();
+                }, 250);
+            } else {
+                // Ícone de Play
+                const playPath = '<path d="M8 5v14l11-7z"/>';
+                centerIcon.innerHTML = playPath;
+                centerIcon.classList.add('ml-1');
+                barIcon.innerHTML = playPath;
+                heroScene.classList.remove('scale-105');
+                clearInterval(videoInterval);
+            }
+            updateVideoUI();
+        }
+
+        function seekVideo(event) {
+            const container = document.getElementById('progressBarContainer');
+            const rect = container.getBoundingClientRect();
+            const clickX = Math.max(0, Math.min(event.clientX - rect.left, rect.width));
+            const ratio = clickX / rect.width;
+            currentSeconds = Math.round(ratio * totalSeconds);
+            updateVideoUI();
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const volumeIcon = document.getElementById('volumeIcon');
+            if (isMuted) {
+                volumeIcon.innerHTML = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+                showToast('Som do vídeo desativado');
+            } else {
+                volumeIcon.innerHTML = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+                showToast('Som do vídeo ativado');
+            }
+        }
+
+        function toggleFullscreen() {
+            const player = document.getElementById('videoPlayerContainer');
+            if (!document.fullscreenElement) {
+                if (player.requestFullscreen) {
+                    player.requestFullscreen().catch(() => showToast('Modo ecrã inteiro ativado'));
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Controlo de Modais
+        function openDonateModal() {
+            document.getElementById('donateModal').classList.remove('hidden');
+        }
+
+        function openEmergencyModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById('emergencyModal').classList.remove('hidden');
+        }
+
+        function openRecruitModal() {
+            document.getElementById('recruitModal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Seleção de valor de donativo
+        function selectDonationAmount(amount, btn) {
+            document.querySelectorAll('.donation-amt-btn').forEach(b => {
+                b.classList.remove('border-[#b91c1c]', 'bg-red-50', 'text-[#b91c1c]');
+                b.classList.add('border-slate-200', 'text-slate-800');
+            });
+            btn.classList.remove('border-slate-200', 'text-slate-800');
+            btn.classList.add('border-[#b91c1c]', 'bg-red-50', 'text-[#b91c1c]');
+            document.getElementById('selectedAmtLabel').textContent = amount;
+        }
+
+        function copyIban() {
+            const iban = document.getElementById('ibanText').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = iban;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('IBAN copiado para a área de transferência!');
+        }
+
+        function confirmDonation() {
+            const amt = document.getElementById('selectedAmtLabel').textContent;
+            closeModal('donateModal');
+            showToast(`Muito obrigado pelo seu apoio de ${amt} aos Bombeiros da Nazaré!`);
+        }
+
+        function submitRecruitForm(e) {
+            e.preventDefault();
+            closeModal('recruitModal');
+            showToast('Candidatura enviada com sucesso! Entraremos em contacto brevemente.');
+        }
+
+        function showInfoSection(msg) {
+            showToast(msg);
+        }
+
+        // Notificação Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const text = document.getElementById('toastMessage');
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3800);
+        }
+    </script>
+</body>
+</html>
